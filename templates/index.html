@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    <style>
+        /* Существующие переменные */
+        :root {
+            --bg-color: #fcfcfc;
+            --accent-color: #FFD700;
+            --text-main: #333;
+            --text-light: #fff;
+        }
+
+        /* Существующие стили body */
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* --- НОВЫЕ СТИЛИ ДЛЯ ИЗОБРАЖЕНИЯ --- */
+        .profile-img {
+            width: 250px; /* Ширина изображения */
+            height: 250px; /* Высота изображения */
+            object-fit: cover; /* Сохраняет пропорции, обрезая лишнее */
+            border-radius: 50%; /* Делает изображение круглым */
+            border: 5px solid var(--accent-color); /* Золотая рамка */
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15); /* Мягкая тень */
+            margin-bottom: 30px; /* Отступ снизу */
+        }
+        /* ---------------------------------- */
+
+        /* Остальные твои стили без изменений */
+        header {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            border-bottom: 3px solid var(--accent-color);
+            padding: 15px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+        nav a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: bold;
+            text-transform: uppercase;
+            margin: 0 15px;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+        }
+        nav a:hover {
+            color: var(--accent-color);
+        }
+        main {
+            max-width: 800px;
+            margin-top: 50px;
+            padding: 40px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+        h1 {
+            font-size: 3rem;
+            color: var(--text-main);
+            margin-bottom: 10px;
+        }
+        h1 span {
+            border-bottom: 5px solid var(--accent-color);
+        }
+        .subtitle {
+            font-style: italic;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        p {
+            line-height: 1.8;
+            font-size: 1.1rem;
+            color: #444;
+        }
+        .btn {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 12px 30px;
+            background-color: var(--accent-color);
+            color: var(--text-light);
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            text-transform: uppercase;
+            box-shadow: 0 4px 10px rgba(255, 215, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+        .btn:hover {
+            background-color: #e6c200;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(255, 215, 0, 0.4);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/about">About Sevak</a>
+        </nav>
+    </header>
+
+    <main>
+        <img src="{{ url_for('static', filename='sevak_photo.jpg') }}" alt="Paruyr Sevak" class="profile-img">
+        <h1><span>Paruyr Sevak</span></h1>
+        <p class="subtitle">Great Armenian Poet and Literary Critic</p>
+        
+        <p>
+            Welcome to the dedicated space for Paruyr Sevak. His poetry is a powerful 
+            blend of deep philosophical thought, raw human emotion, and unwavering love 
+            for his homeland. 
+        </p>
+        
+        <a href="/works" class="btn">Explore His Legacy</a>
+    </main>
+
+</body>
+</html>
