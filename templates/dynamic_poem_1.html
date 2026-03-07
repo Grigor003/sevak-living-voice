@@ -30,7 +30,6 @@
             object-fit: contain;
             transition: opacity 1.5s ease-in-out; 
             filter: grayscale(1) contrast(1.2) brightness(0.8);
-            /* Эффект легкого движения камеры */
             animation: kenBurns 20s infinite alternate linear;
         }
 
@@ -68,7 +67,7 @@
     <a href="/works" class="exit-btn">✕</a>
 
     <div class="comic-viewport">
-        <img id="main-img" src="/static/Q1.png" class="comic-img">
+        <img id="main-img" src="https://raw.githubusercontent.com/Grigor003/sevak-living-voice/main/static/Q1.png" class="comic-img">
     </div>
 
     <div class="audio-wrapper">
@@ -81,24 +80,26 @@
         const player = document.getElementById('player');
         const imgDisplay = document.getElementById('main-img');
 
-        // Исправленный сценарий (добавлены запятые)
+        // Используем прямые (Raw) ссылки GitHub
         const storyboard = [
-            { time: 0,  img: "Q1.png" }, 
-            { time: 9,  img: "Q2.png" }, 
-            { time: 15, img: "Q3.png" }, 
-            { time: 24, img: "Q4.png" }, 
-            { time: 30, img: "Q5.png" },
-            { time: 39, img: "Q6.png" },
-            { time: 45, img: "Q7.png" }
+            { time: 0,  img: "https://raw.githubusercontent.com/Grigor003/sevak-living-voice/main/static/Q1.png" }, 
+            { time: 9,  img: "https://raw.githubusercontent.com/Grigor003/sevak-living-voice/main/static/Q2.png" }, 
+            { time: 15, img: "https://raw.githubusercontent.com/Grigor003/sevak-living-voice/main/static/Q3.png" }, 
+            { time: 24, img: "https://raw.githubusercontent.com/Grigor003/sevak-living-voice/main/static/Q4.png" }, 
+            { time: 30, img: "https://raw.githubusercontent.com/Grigor003/sevak-living-voice/main/static/Q5.png" },
+            { time: 39, img: "https://raw.githubusercontent.com/Grigor003/sevak-living-voice/main/static/Q6.png" },
+            { time: 45, img: "https://raw.githubusercontent.com/Grigor003/sevak-living-voice/main/static/Q7.png" }
         ];
 
         player.ontimeupdate = () => {
+            // Находим последний подходящий кадр по времени
             const currentFrame = storyboard.findLast(frame => player.currentTime >= frame.time);
             
-            if (currentFrame && !imgDisplay.src.includes(currentFrame.img)) {
+            // Если кадр найден и он еще не отображается
+            if (currentFrame && imgDisplay.src !== currentFrame.img) {
                 imgDisplay.style.opacity = 0;
                 setTimeout(() => {
-                    imgDisplay.src = "/static/" + currentFrame.img;
+                    imgDisplay.src = currentFrame.img; // Убрали лишний префикс /static/
                     imgDisplay.style.opacity = 1;
                 }, 750);
             }
