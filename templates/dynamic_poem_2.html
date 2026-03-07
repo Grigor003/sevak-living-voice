@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <title>Sevak Noir Experience</title>
+    <style>
+        body { 
+            background: #000; 
+            margin: 0; 
+            overflow: hidden; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            height: 100vh;
+        }
+
+        .comic-viewport {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .comic-img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            transition: opacity 1.5s ease-in-out; 
+            filter: grayscale(1) contrast(1.2) brightness(0.8);
+            animation: kenBurns 20s infinite alternate linear;
+        }
+
+        @keyframes kenBurns {
+            from { transform: scale(1); }
+            to { transform: scale(1.08); }
+        }
+
+        .audio-wrapper {
+            position: fixed;
+            bottom: 30px;
+            z-index: 10;
+            opacity: 0.1;
+            transition: opacity 0.5s;
+        }
+        .audio-wrapper:hover { opacity: 1; }
+
+        audio { width: 280px; filter: invert(1); }
+
+        .exit-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            color: #fff;
+            text-decoration: none;
+            font-size: 30px;
+            z-index: 20;
+            opacity: 0.3;
+        }
+        .exit-btn:hover { opacity: 1; }
+    </style>
+</head>
+<body>
+
+    <a href="/works" class="exit-btn">✕</a>
+
+    <div class="comic-viewport">
+        <img id="main-img" src="https://raw.githubusercontent.com/Grigor003/sevak-living-voice/main/static/W1.png" class="comic-img">
+    </div>
+
+    <div class="audio-wrapper">
+        <audio id="player" controls autoplay>
+            <source src="/static/videoplayback2.m4a" type="audio/x-m4a">
+        </audio>
+    </div>
+
+    <script>
+        const player = document.getElementById('player');
+        const imgDisplay = document.getElementById('main-img');
+
+        
+        const storyboard = [
+            { time: 0,  img: "https://raw.githubusercontent.com/Grigor003/sevak-living-voice/main/static/W1.png" }, 
+            { time: 4,  img: "https://raw.githubusercontent.com/Grigor003/sevak-living-voice/main/static/W2.png" }, 
+            { time: 9, img: "https://raw.githubusercontent.com/Grigor003/sevak-living-voice/main/static/W3.png" }, 
+            { time: 21, img: "https://raw.githubusercontent.com/Grigor003/sevak-living-voice/main/static/W4.png" }, 
+            { time: 36, img: "https://raw.githubusercontent.com/Grigor003/sevak-living-voice/main/static/W5.png" },
+            { time: 45, img: "https://raw.githubusercontent.com/Grigor003/sevak-living-voice/main/static/W6.png" },
+            { time: 63, img: "https://raw.githubusercontent.com/Grigor003/sevak-living-voice/main/static/W7.png" },
+            { time: 70, img: "https://raw.githubusercontent.com/Grigor003/sevak-living-voice/main/static/W8.png" },
+            { time: 81, img: "https://raw.githubusercontent.com/Grigor003/sevak-living-voice/main/static/W9.png" },
+        ];
+
+        player.ontimeupdate = () => {
+          
+            const currentFrame = storyboard.findLast(frame => player.currentTime >= frame.time);
+            
+            
+            if (currentFrame && imgDisplay.src !== currentFrame.img) {
+                imgDisplay.style.opacity = 0;
+                setTimeout(() => {
+                    imgDisplay.src = currentFrame.img; 
+                    imgDisplay.style.opacity = 1;
+                }, 750);
+            }
+        };
+    </script>
+</body>
+</html>
